@@ -1,8 +1,38 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Satoshi-Medium';
+  src: url('../styles/WEB/fonts/Satoshi-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi-Medium';
+  src: url('../styles/WEB/fonts/Satoshi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi-Black';
+  src: url('../styles/WEB/fonts/Satoshi-Black.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi-Black';
+  src: url('../styles/WEB/fonts/Satoshi-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --surface1:#101012;
+  --surface-2: #27272a;
+  --surface-3: #52525b;
 }
 
 @theme inline {
@@ -21,7 +51,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Satoshi-Medium, sans-serif;
 }
 
 .heading-container{
@@ -46,4 +76,165 @@ body {
   background-color: rgb(30, 69, 98);
   height: 0.5vh;
   bottom: -18%;
+}
+
+.Overlay{
+  position: fixed;
+  top:0;
+  left:0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.PopUp{
+  background-color: white;
+  width: 80%;
+  height: 70%;
+  border-radius: 12px;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.close{
+  position: absolute;
+  top: 0%;
+  right: 0%;
+  width: 10vw;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #171717;
+  background-color: red;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.close:hover{
+  background-color: rgb(206, 0, 0);
+}
+
+.home{
+  position: absolute;
+  top: 80%;
+  left: 40%;
+  width: 15vw;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #171717;
+  transform: translate(-50%, -50%);
+  background-color: black;
+  color: #e3e3e3;
+  background: radial-gradient(circle at bottom left, transparent -90%, var(--surface1));
+  border-radius: 12px;
+  border: 1px solid var(--surface-2);
+  
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.home:hover{
+  background-color: rgb(0, 0, 0);
+}
+
+.next{
+  position: absolute;
+  top: 80%;
+  left: 60%;
+  width: 15vw;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #171717;
+  transform: translate(-50%, -50%);
+  background-color: black;
+  color: #e3e3e3;
+  background: radial-gradient(circle at bottom left, transparent -90%, var(--surface1));
+  border-radius: 12px;
+  border: 1px solid var(--surface-2);
+  
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.Q{
+  font-family: Satoshi-Black, sans-serif;
+  font-weight: 1000;
+  text-align: center;
+}
+
+.getButton{
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #171717;
+  background-color: black;
+  color: #e3e3e3;
+  background: radial-gradient(circle at bottom left, transparent -180%, var(--surface1));
+  border-radius: 12px;
+  border: 1px solid var(--surface-2);
+  
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.wrong{
+  background: radial-gradient(circle at bottom left, transparent -180%, var(--surface1));
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  clip-path: polygon(0% 0%, 90% 0%, 100% 100%, 20% 100%);
+}
+.wrong:hover{
+  background-color: #28282f;
+}
+
+.right{
+  background: radial-gradient(circle at bottom left, transparent -180%, var(--surface1));
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%);
+}
+.right:hover{
+  background-color: #28282f;
+}
+
+.skip{
+  background: radial-gradient(circle at bottom left, transparent -180%, var(--surface1));
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  clip-path: polygon(10% 0%, 100% 0%, 80% 100%, 0% 100%);
+}
+.skip:hover{
+  background-color: #28282f;
 }

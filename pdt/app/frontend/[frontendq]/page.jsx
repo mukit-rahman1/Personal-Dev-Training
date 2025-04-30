@@ -15,11 +15,13 @@ export default function FrontendQ() {
     const [showAnswer, setShowAnswer] = useState(false);
     const [showWrongPop, setShowWrongPop] = useState(false);
     const [showRightPop, setShowRightPop] = useState(false);
+    const [showGetButton, setShowGetButton] = useState(true);
     const router = useRouter();
 
     const getRandomQuestion = async () => {
         const res = await fetch('/api/randomFrontendQ');
         const data = await res.json();
+        setShowGetButton(false);
         setQuestion(data);
     }
 
@@ -53,22 +55,27 @@ export default function FrontendQ() {
         getRandomQuestion();
     }
 
+    const handleSkip = () => {
+        setShowAnswer(false);
+        getRandomQuestion();
+    }
+
     return(<>
         <div className="p-6">
-            <button onClick={getRandomQuestion}>Get Random Question</button>
+            {showGetButton && <button className="getButton" onClick={getRandomQuestion}>Get Random Question</button>}
             {question && (
-                <div className="mt-4">
-                    <h2 className="font-bold text-lg">{question.question}</h2>
+                <div className="QnA container w-4/5 border-3 border-black rounded-3xl p-4 top-5/12 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute">
+                    <h2 className="text-4xl Q m-10">{question.question}</h2>
 
 
-                    <p className="mt-2" onClick={() => setShowAnswer(!showAnswer)}>{showAnswer ? question.answer : 'Show Answer'}</p>
+                    <p className="text-center font-extrabold text-xl mt-20 m-10" onClick={() => setShowAnswer(!showAnswer)}>{showAnswer ? question.answer : 'Show Answer'}</p>
                 </div>
             )}
         </div>
-        <BottomRow handleWrong={handleWrongPopUp} handleRight={handleRightPopUp} />
+        <BottomRow handleWrong={handleWrongPopUp} handleRight={handleRightPopUp} handleSkip={handleSkip}/>
 
-        {showWrongPop && <WrontPopUp handleClose={handleClosePopUp} handleHome={handleClose} handleNext={handleNext}/>}
-        {showRightPop && <RightPopUp handleClose={handleClose} handleHome={handleClose} handleNext={handleNext}/>}
+        {showWrongPop && <WrontPopUp handleClose={handleClosePopUp} handleHome={handleHome} handleNext={handleNext}/>}
+        {showRightPop && <RightPopUp handleClose={handleClose} handleHome={handleHome} handleNext={handleNext}/>}
 
     </>)
 }
