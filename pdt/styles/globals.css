@@ -125,7 +125,7 @@ body {
 
 .home{
   position: absolute;
-  top: 80%;
+  top: 85%;
   left: 40%;
   width: 15vw;
   cursor: pointer;
@@ -150,7 +150,7 @@ body {
 
 .next{
   position: absolute;
-  top: 80%;
+  top: 85%;
   left: 60%;
   width: 15vw;
   cursor: pointer;
@@ -245,4 +245,12 @@ body {
 }
 .quote{
   font-family: Satoshi-Black, sans-serif;
+}
+.gifGallery{
+  width: 40%;
+  height: auto;
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }

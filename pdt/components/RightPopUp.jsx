@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react'
 import roasts from '@/assets/roasts.json';
+import GifRight from './GifRight';
 
 export default function RightPopUp({handleClose, handleHome, handleNext}) {
     const [roast, setRoast] = useState('Loading...');
@@ -13,7 +14,10 @@ export default function RightPopUp({handleClose, handleHome, handleNext}) {
     return (
         <div className='Overlay'>
             <div className='PopUp'>
-                <p className='relative p-3 quote top-7/12 left-1/2 -translate-x-1/2 
+                <div className="gifGallery">
+                    <GifRight />
+                </div>
+                <p className='relative p-3 quote top-8/12 left-1/2 -translate-x-1/2 
                 -translate-y-1/2 text-center text-lg font-bold m-3'>{roast}
                 <br></br>  
                 </p>
