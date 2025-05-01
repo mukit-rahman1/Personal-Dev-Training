@@ -13,7 +13,7 @@ const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 )
 
-export async function GET(req, res) {
+export async function GET() {
     // Get all IDs
     const { data: ids, error } = await supabase
     .from('questions')

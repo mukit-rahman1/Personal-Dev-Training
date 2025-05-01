@@ -55,6 +55,7 @@ body {
 }
 
 .heading-container{
+  cursor: pointer;
   width: 100vw;
   height: 6vh;
   background-color: #d3d3d3;
@@ -194,6 +195,10 @@ body {
   z-index: 1000;
 }
 
+.getButton:hover{
+  background-color: #28282f;
+}
+
 .wrong{
   background: radial-gradient(circle at bottom left, transparent -180%, var(--surface1));
   color: white;
@@ -237,4 +242,7 @@ body {
 }
 .skip:hover{
   background-color: #28282f;
+}
+.quote{
+  font-family: Satoshi-Black, sans-serif;
 }
