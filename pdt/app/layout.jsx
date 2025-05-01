@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
         
 
         {children}
-        <p>a</p>
+
       </body>
     </html>
   );

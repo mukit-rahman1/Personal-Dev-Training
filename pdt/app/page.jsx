@@ -14,9 +14,14 @@ const Page = () => {
 
   return (
     <div>
-      <button onClick={goToRandomFrontend}>Frontend</button>
-      <button>Backend</button>
-      <button>Data Sci</button>
+      <p className="text-center text-3xl font-extrabold absolute top-3/12 left-1/2 \
+      -translate-x-1/2 -translate-y-1/2 w-full">Click on a button to continue</p>
+      <p className='text-center text-xl font-bold w-full absolute top-4/12 left-1/2 -translate-x-1/2 -translate-y-1/2'>Practice Common Interview Questions</p>
+      <div className='absolute top-5/12 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full flex justify-center gap-6'>
+        <button onClick={goToRandomFrontend} className="Button">Frontend</button>
+        <button className="Button">Backend</button>
+        <button className="Button">Data Sci</button>
+      </div>
     </div>
   )
 }

@@ -74,8 +74,8 @@ export default function FrontendQ() {
         </div>
         <BottomRow handleWrong={handleWrongPopUp} handleRight={handleRightPopUp} handleSkip={handleSkip} />
 
-        {showWrongPop && <WrontPopUp handleClose={handleClosePopUp} handleHome={handleHome} handleNext={handleNext}/>}
-        {showRightPop && <RightPopUp handleClose={handleClose} handleHome={handleHome} handleNext={handleNext}/>}
+        {showWrongPop && <WrontPopUp key={Date.now()} handleClose={handleClosePopUp} handleHome={handleHome} handleNext={handleNext}/>}
+        {showRightPop && <RightPopUp key={Date.now()} handleClose={handleClose} handleHome={handleHome} handleNext={handleNext}/>}
 
     </>)
 }

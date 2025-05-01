@@ -21,7 +21,7 @@ export default function WrontPopUp({handleClose, handleHome, handleNext}) {
         <div className='Overlay'>
             <div className='PopUp'>
                 <div className="gifGallery">
-                    <GifGallery />
+                    <GifGallery key={Date.now()}/>
                 </div>
                 <p className='absolute p-3 quote top-8/12 left-1/2 -translate-x-1/2 
                 -translate-y-1/2 text-center text-lg font-bold m-2'>

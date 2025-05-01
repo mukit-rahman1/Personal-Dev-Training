@@ -72,11 +72,12 @@ body {
   font-weight: bold;
 }
 .underline{
-  position: relative;
+  position: absolute;
   width: 100vw;
   background-color: rgb(30, 69, 98);
   height: 0.5vh;
-  bottom: -18%;
+  transform: translateY(-50%);
+  top: 6%;
 }
 
 .Overlay{
@@ -253,4 +254,19 @@ body {
   top: 28%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+.Button{
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #171717;
+    background-color: black;
+    color: #e3e3e3;
+    background: radial-gradient(circle at bottom left, transparent -180%, var(--surface1));
+    border-radius: 12px;
+    border: 1px solid var(--surface-2);
+    
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1000;
 }
