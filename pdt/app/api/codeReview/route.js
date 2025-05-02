@@ -1,8 +1,5 @@
 import { NextResponse } from "next/server";
 
-const HF_API_KEY = process.env.HF_API_KEY;
-const MODEL_ID = "google/flan-t5-large";
-
 export async function POST(req) {
   const { code } = await req.json();
 
@@ -15,17 +12,32 @@ ${code}
 Review:
 `;
 
-  const response = await fetch(`https://api-inference.huggingface.co/models/${MODEL_ID}`, {
+const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${HF_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ inputs: prompt }),
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+    body: JSON.stringify({
+        model: 'llama3-8b-8192',
+        messages: [
+          {
+            role: 'system',
+            content: 'You are a sarcastic, witty AI code reviewer. You give smart suggestions followed by a roast.',
+          },
+          {
+            role: 'user',
+            content: `Review this Python code and roast it:\n\n${code}`,
+          },
+        ],
+        temperature: 0.8,
+      })
+      
   });
 
   const data = await response.json();
-  const feedback = data?.[0]?.generated_text || 'Something went wrong.';
+  console.log(data);
+  const feedback = data.choices?.[0]?.message?.content || 'Something went wrong.';
 
   return NextResponse.json({ feedback });
 }
