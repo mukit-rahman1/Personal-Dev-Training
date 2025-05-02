@@ -12,6 +12,15 @@ const Page = () => {
     router.push(`/frontend/${id}`)
   }
 
+
+  const goToMusic = () => {
+    router.push('/music')
+  }
+
+  const goToCodeReview = () => {
+    router.push('/codeReview')
+  }
+
   return (
     <div>
       <p className="text-center text-3xl font-extrabold absolute top-3/12 left-1/2 \
@@ -21,6 +30,17 @@ const Page = () => {
         <button onClick={goToRandomFrontend} className="Button">Frontend</button>
         <button className="Button">Backend</button>
         <button className="Button">Data Sci</button>
+      </div>
+
+      <div className="absolute top-7/12 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full">
+        <p className="text-center text-3xl font-extrabold">Jam and Tune Selector Menu</p>
+        <button onClick={goToMusic} className="Button absolute top-20 
+        left-1/2 -translate-x-1/2 -translate-y-1/2">Open Music Menu</button>
+      </div>
+
+      <div className="absolute top-9/12 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full">
+        <p className="text-center text-3xl font-extrabold">LeetCode Answer Analysis and Critique</p>
+        <button onClick={goToCodeReview} className="Button absolute top-20 left-1/2 -translate-x-1/2 -translate-y-1/2">Open Code Review</button>
       </div>
     </div>
   )
