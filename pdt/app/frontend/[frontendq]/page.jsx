@@ -16,6 +16,8 @@ export default function FrontendQ() {
     const [showWrongPop, setShowWrongPop] = useState(false);
     const [showRightPop, setShowRightPop] = useState(false);
     const [showGetButton, setShowGetButton] = useState(true);
+    const [correctCount, setCorrectCount] = useState(0);
+    const [wrongCount, setWrongCount] = useState(0);
     const router = useRouter();
 
     const getRandomQuestion = async () => {
@@ -26,7 +28,9 @@ export default function FrontendQ() {
     }
 
     const handleWrongPopUp = () => {
+        setWrongCount(wrongCount + 1);
         setShowWrongPop(true);
+
     }
 
     const handleClosePopUp = () => {
@@ -34,6 +38,7 @@ export default function FrontendQ() {
     }
     
     const handleRightPopUp = () => {
+        setCorrectCount(correctCount + 1);
         setShowRightPop(true);
     }
 
@@ -62,6 +67,8 @@ export default function FrontendQ() {
 
     return(<>
         <div className="p-6">
+            <p className="text-center font-extrabold text-xl">Correct: {correctCount}</p>
+            <p className="text-center font-extrabold text-xl">Wrong: {wrongCount}</p>
             {showGetButton && <button className="getButton" onClick={getRandomQuestion}>Get Random Question</button>}
             {question && (
                 <div className="QnA container w-4/5 border-3 border-black rounded-3xl p-4 top-5/12 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute">
@@ -74,8 +81,12 @@ export default function FrontendQ() {
         </div>
         <BottomRow handleWrong={handleWrongPopUp} handleRight={handleRightPopUp} handleSkip={handleSkip} />
 
-        {showWrongPop && <WrontPopUp key={Date.now()} handleClose={handleClosePopUp} handleHome={handleHome} handleNext={handleNext}/>}
-        {showRightPop && <RightPopUp key={Date.now()} handleClose={handleClose} handleHome={handleHome} handleNext={handleNext}/>}
+        {showWrongPop &&
+            <WrontPopUp key={Date.now()} handleClose={handleClosePopUp} handleHome={handleHome} handleNext={handleNext} wrongCount={wrongCount} correctCount={correctCount}/>
+        }
+        {showRightPop &&
+            <RightPopUp key={Date.now()} handleClose={handleClose} handleHome={handleHome} handleNext={handleNext} wrongCount={wrongCount} correctCount={correctCount}/>
+        }
 
     </>)
 }

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import quotes from '@/assets/quotes.json';
 import GifGallery from '@/components/GifGallery';
 
-export default function WrontPopUp({handleClose, handleHome, handleNext}) {
+export default function WrontPopUp({handleClose, handleHome, handleNext, wrongCount, correctCount}) {
 
 
     const [quote, setQuote] = useState('Loading...');
@@ -20,6 +20,8 @@ export default function WrontPopUp({handleClose, handleHome, handleNext}) {
     return (
         <div className='Overlay'>
             <div className='PopUp'>
+                <p className='absolute p-3 quote top-1/12 left-1/2 -translate-x-1/2 
+                -translate-y-1/2 text-center text-lg font-bold m-2'>That's {wrongCount} wrongs out of {wrongCount + correctCount}. You need to LOCK IN what r u doing?</p>
                 <div className="gifGallery">
                     <GifGallery key={Date.now()}/>
                 </div>
