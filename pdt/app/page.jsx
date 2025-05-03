@@ -25,7 +25,7 @@ const Page = () => {
     const data = await res.json()
     const id = data.id
 
-    router.push(`/datasci/${id}`)
+    router.push(`/dataSci/${id}`)
   }
 
 
