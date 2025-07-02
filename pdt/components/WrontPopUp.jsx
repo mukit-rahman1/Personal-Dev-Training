@@ -20,16 +20,19 @@ export default function WrontPopUp({handleClose, handleHome, handleNext, wrongCo
     return (
         <div className='Overlay'>
             <div className='PopUp'>
-                <p className='absolute p-3 quote top-1/12 left-1/2 -translate-x-1/2 
-                -translate-y-1/2 text-center text-lg font-bold m-2'>That's {wrongCount} wrongs out of {wrongCount + correctCount}. You need to LOCK IN what r u doing?</p>
+                <div className="popup-content">
+                <p className='p-3 quote text-center text-lg font-bold m-2'>That's {wrongCount} wrongs out of {wrongCount + correctCount}. You need to LOCK IN what r u doing?</p>
+
                 <div className="gifGallery">
                     <GifGallery key={Date.now()}/>
                 </div>
-                <p className='absolute p-3 quote top-8/12 left-1/2 -translate-x-1/2 
-                -translate-y-1/2 text-center text-lg font-bold m-2'>
+
+                <p className='p-3 quote text-center text-lg font-bold m-2'>
                     {quote}
                 <br></br>
                 </p>
+
+                </div>
                 <button onClick={handleClose} className='close'>X</button>
                 <button onClick={handleHome} className='home'>Home</button>
                 <button onClick={handleNext} className='next'>Next</button>  

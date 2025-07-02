@@ -178,7 +178,7 @@ body {
 
 .getButton{
   position: absolute;
-  top: 15%;
+  top: 20%;
   left: 50%;
   transform: translate(-50%, -50%);
   cursor: pointer;
@@ -250,11 +250,21 @@ body {
 .gifGallery{
   width: 40%;
   height: auto;
-  position: absolute;
-  top: 28%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+
 }
+
+.popup-content{
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  width: 100%;
+  height: 80%;
+}
+
 .Button{
     cursor: pointer;
     font-size: 1.5rem;
@@ -269,4 +279,28 @@ body {
     padding: 10px;
     cursor: pointer;
     z-index: 1000;
+}
+
+.resetButton{
+  position: absolute;
+  top: 20%;
+  left: 80%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #171717;
+  background-color: rgb(122, 38, 38);
+  color: #e3e3e3;
+  background: radial-gradient(circle at bottom left, transparent -180%, rgb(122, 38, 38));
+  border-radius: 12px;
+  border: 1px solid var(--surface-2);
+  
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.resetButton:hover{
+  background-color: rgb(81, 25, 25);
 }

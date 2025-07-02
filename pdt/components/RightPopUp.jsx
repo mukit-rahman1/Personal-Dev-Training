@@ -14,18 +14,22 @@ export default function RightPopUp({handleClose, handleHome, handleNext, correct
     return (
         <div className='Overlay'>
             <div className='PopUp'>
-            <p className='absolute p-3 quote top-1/12 left-1/2 -translate-x-1/2 
-                -translate-y-1/2 text-center text-lg font-bold m-2'>That's {correctCount} corrects out of {wrongCount + correctCount}. Don't get too overconfident now.</p>
-                <div className="gifGallery">
-                    <GifRight />
+
+                <div className="popup-content">
+                    <p className='p-3 quote text-center text-lg font-bold m-2'>That's {correctCount} corrects out of {wrongCount + correctCount}. Don't get too overconfident now.</p>
+
+                    <div className="gifGallery">
+                        <GifRight />
+                    </div>
+
+                    <p className='p-3 quote text-center text-lg font-bold m-3'>{roast}
+                    <br></br>  
+                    </p>
+
+                    <button onClick={handleClose} className='close'>X</button>
+                    <button onClick={handleHome} className='home'>Home</button>
+                    <button onClick={handleNext} className='next'>Next</button>  
                 </div>
-                <p className='relative p-3 quote top-8/12 left-1/2 -translate-x-1/2 
-                -translate-y-1/2 text-center text-lg font-bold m-3'>{roast}
-                <br></br>  
-                </p>
-                <button onClick={handleClose} className='close'>X</button>
-                <button onClick={handleHome} className='home'>Home</button>
-                <button onClick={handleNext} className='next'>Next</button>  
             </div>
         </div>
     )
